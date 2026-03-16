@@ -1,0 +1,341 @@
+/**
+ * Gift Card System Admin Styles
+ * File: assets/css/admin.css
+ */
+
+/* Admin Meta Box Styles */
+.gift-card-meta-box .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+}
+
+.gift-card-meta-box .form-table td {
+    padding: 15px 10px;
+}
+
+.gift-card-meta-box input[type="number"] {
+    width: 200px;
+}
+
+/* Orders Page Styles */
+.wrap h1 {
+    margin-bottom: 20px;
+}
+
+.wp-list-table {
+    margin-top: 20px;
+}
+
+.wp-list-table td {
+    vertical-align: middle;
+}
+
+.wp-list-table small {
+    display: block;
+    color: #666;
+    margin-top: 3px;
+}
+
+/* Status Badges */
+.gcs-status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.gcs-status-pending {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.gcs-status-processing {
+    background: #cfe2ff;
+    color: #084298;
+    border: 1px solid #b6d4fe;
+}
+
+.gcs-status-completed {
+    background: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.gcs-status-cancelled {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* Order Actions */
+.order-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.order-actions .button {
+    margin: 0;
+}
+
+/* Modal Styles */
+.gcs-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.gcs-modal-content {
+    background-color: #fefefe;
+    margin: 50px auto;
+    padding: 0;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 5px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.gcs-modal-header {
+    padding: 20px;
+    background: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+    border-radius: 5px 5px 0 0;
+}
+
+.gcs-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.gcs-modal-close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 20px;
+    cursor: pointer;
+}
+
+.gcs-modal-close:hover,
+.gcs-modal-close:focus {
+    color: #000;
+}
+
+.gcs-modal-body {
+    padding: 20px;
+}
+
+.gcs-modal-footer {
+    padding: 15px 20px;
+    background: #f7f7f7;
+    border-top: 1px solid #ddd;
+    text-align: right;
+    border-radius: 0 0 5px 5px;
+}
+
+/* Order Details */
+.order-detail-section {
+    margin-bottom: 25px;
+}
+
+.order-detail-section h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+.order-detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-detail-row:last-child {
+    border-bottom: none;
+}
+
+.order-detail-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.order-detail-value {
+    color: #666;
+    text-align: right;
+}
+
+/* Order Timeline */
+.order-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #007bff;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #007bff;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    left: -19px;
+    top: 17px;
+    width: 2px;
+    height: calc(100% - 12px);
+    background: #ddd;
+}
+
+.timeline-item:last-child::after {
+    display: none;
+}
+
+.timeline-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.timeline-content {
+    margin-top: 5px;
+}
+
+/* Order Status Update Form */
+.status-update-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 15px;
+    background: #f7f7f7;
+    border-radius: 5px;
+}
+
+.status-update-form select {
+    flex: 1;
+    max-width: 200px;
+}
+
+/* Statistics Cards */
+.gcs-stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.gcs-stat-card {
+    background: #fff;
+    padding: 20px;
+    border-left: 4px solid #007bff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.gcs-stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0;
+}
+
+.gcs-stat-label {
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+/* Filter Bar */
+.gcs-filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f7f7f7;
+    border-radius: 5px;
+}
+
+.gcs-filter-bar select,
+.gcs-filter-bar input {
+    max-width: 200px;
+}
+
+/* Loading Spinner */
+.gcs-loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Notices */
+.gcs-notice {
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-left: 4px solid #007bff;
+    background: #e7f3ff;
+    border-radius: 3px;
+}
+
+.gcs-notice.success {
+    border-left-color: #28a745;
+    background: #d4edda;
+}
+
+.gcs-notice.error {
+    border-left-color: #dc3545;
+    background: #f8d7da;
+}
+
+.gcs-notice.warning {
+    border-left-color: #ffc107;
+    background: #fff3cd;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .gcs-stats-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .gcs-filter-bar {
+        flex-direction: column;
+    }
+    
+    .gcs-filter-bar select,
+    .gcs-filter-bar input {
+        max-width: 100%;
+    }
+    
+    .order-actions {
+        flex-direction: column;
+    }
+}

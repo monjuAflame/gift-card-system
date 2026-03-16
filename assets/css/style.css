@@ -1,0 +1,737 @@
+/* Gift Card System - Clean Flat Design */
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+
+:root {
+    --gcs-gold: #FCBC5B;
+    --gcs-dark: #191919;
+    --gcs-teal: #2C4647;
+    --gcs-white: #FFFFFF;
+    --gcs-disabled: #b3b3b3;
+
+     --gcs-font-heading: 'newyork', serif; /* New York Style */
+    --gcs-font-body: 'Lato', sans-serif;
+
+    --gcs-heading-size: 36px;
+    --gcs-subtitle: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Main Container */
+.gcs-container {
+    /* Changed to 100% width so it stretches edge-to-edge on mobile */
+    width: 100%;
+    max-width: 600px;
+    min-width: 600px;
+    margin: 20px auto; /* Reduced margin to 20px */
+    padding: 25px 15px; /* Reduced padding for compactness */
+    background: var(--gcs-dark);
+    border-radius: 20px; /* Slightly smaller radius */
+    font-family: 'Lato', sans-serif;
+    color: var(--gcs-white);
+}
+
+/* Typography */
+
+.gcs-container h2 {
+    font-family: var(--gcs-font-heading);
+    /* Responsive font size: 28px on desktop, 24px on mobile */
+    font-size: var(--gcs-heading-size);
+    font-weight: 300;
+    color: var(--gcs-gold);
+    text-align: center;
+    margin: 0 0 10px;
+    line-height: 1.2;
+}
+
+.gcs-subtitle {
+    font-family: 'Lato', sans-serif;
+    /* Reduced font size for smaller text */
+    font-size: var(--gcs-subtitle);
+    font-weight: 300;
+    color: var(--gcs-white);
+    text-align: center;
+    margin: 0 0 30px;
+    opacity: 0.85;
+    line-height: 1.4;
+}
+
+.gcs-container h3 {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px; /* Reduced size */
+    font-weight: 700;
+    color: var(--gcs-gold);
+    margin: 25px 0 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Step Indicator */
+.gcs-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+    padding: 0 5px;
+}
+
+.gcs-steps::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: var(--gcs-gold);
+    z-index: 0;
+}
+
+.gcs-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.gcs-step-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gcs-white);
+    border: 3px solid var(--gcs-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--gcs-font-heading), sans-serif;
+    font-weight: 900;
+    font-size: 12px;
+    color: var(--gcs-disabled);
+    transition: all 0.3s;
+}
+
+.gcs-step.active .gcs-step-icon {
+    background: var(--gcs-gold);
+    border-color: var(--gcs-gold);
+    color: var(--gcs-dark);
+}
+
+.gcs-step.completed .gcs-step-icon {
+    background: var(--gcs-gold);
+    border-color: var(--gcs-gold);
+    color: var(--gcs-dark);
+}
+
+.gcs-step-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gcs-white);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.6;
+}
+
+.gcs-step.active .gcs-step-text {
+    color: var(--gcs-gold);
+    opacity: 0.6;
+}
+
+.gcs-step.completed .gcs-step-text{
+    color: var(--gcs-gold);
+    opacity: 1;
+}
+/* Form Steps */
+.gcs-form-step {
+    display: none;
+}
+
+.gcs-form-step.active {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Amount Buttons */
+.gcs-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px; /* Reduced gap */
+    margin-bottom: 25px;
+}
+
+.gcs-amount-btn {
+    padding: 15px 5px !important;
+    border: 2px solid var(--gcs-teal);
+    border-radius: 10px;
+    background: var(--gcs-teal);
+    font-family: var(--gcs-font-heading);
+    font-size: 18px !important; /* Responsive */
+    font-weight: 700 !important;
+    color: var(--gcs-white);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.gcs-amount-btn:hover {
+    background: var(--gcs-gold);
+    border-color: var(--gcs-gold);
+    color: var(--gcs-dark);
+    transform: translateY(-2px);
+}
+
+.gcs-amount-btn.active {
+    background: var(--gcs-gold);
+    border-color: var(--gcs-gold);
+    color: var(--gcs-dark) !important;
+}
+
+.gcs-currency {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Custom Amount */
+.gcs-custom-amount {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: var(--gcs-teal);
+    border: 2px solid var(--gcs-teal);
+    border-radius: 10px;
+}
+
+.gcs-custom-amount label {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--gcs-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.gcs-custom-amount input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--gcs-dark);
+    border-radius: 8px;
+    background: var(--gcs-dark);
+    color: var(--gcs-white);
+    font-family: 'New York', serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.gcs-custom-amount input:focus {
+    outline: none;
+    border-color: var(--gcs-gold);
+}
+
+/* Summary */
+.gcs-summary {
+    padding: 20px;
+    background: var(--gcs-teal);
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.gcs-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px; /* Smaller text */
+    color: var(--gcs-white);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.gcs-summary-row.gcs-total {
+    border-top: 2px solid var(--gcs-gold);
+    padding-top: 15px;
+    margin-top: 15px;
+    font-family: var(--gcs-font-heading);
+    font-size: 20px; /* Reduced size */
+    font-weight: 700;
+    color: var(--gcs-gold);
+}
+
+/* Quantity Control */
+.gcs-quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.gcs-qty-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid var(--gcs-gold);
+    background: transparent;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--gcs-gold);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--gcs-font-body) !important;
+    padding: 0px !important;
+}
+
+.gcs-qty-btn:hover {
+    background: var(--gcs-gold);
+    color: var(--gcs-dark);
+}
+
+#gcs-quantity {
+    width: 50px;
+    text-align: center;
+    font-family: 'New York', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gcs-white);
+    border: none;
+    background: transparent;
+	padding: 0;
+}
+
+/* Buttons */
+.gcs-btn {
+    width: 100%;
+    padding: 18px 0px !important;
+    border: none;
+    border-radius: 50px !important;
+    font-family: var(--gcs-font-heading), sans-serif !important;
+    font-size: 16px !important; /* Adjusted */
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gcs-btn-primary {
+    background: var(--gcs-white) !important;
+    color: var(--gcs-dark) !important;
+	border-color: var(--gcs-white) !important;
+}
+
+.gcs-btn-primary:hover:not(:disabled) {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.gcs-btn-primary:disabled {
+    background: var(--gcs-teal);
+    color: var(--gcs-dark);
+    opacity: 0.5;
+    cursor: not-allowed;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--gcs-font-heading);
+}
+
+.gcs-btn-secondary {
+    background: transparent;
+    border: 2px solid var(--gcs-white);
+    color: var(--gcs-white);
+}
+
+.gcs-btn-secondary:hover {
+    background: var(--gcs-gold);
+    color: var(--gcs-dark);
+}
+
+.gcs-btn-success {
+    background: #4CAF50;
+    color: var(--gcs-white);
+}
+
+.gcs-btn-success:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.gcs-arrow {
+    font-size: 16px;
+}
+
+/* Delivery Options */
+.gcs-delivery-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.gcs-delivery-option {
+    padding: 30px 15px !important;
+    border: 2px solid var(--gcs-teal);
+    border-radius: 10px !important;
+    background: var(--gcs-teal);
+    cursor: pointer !important;
+    transition: all 0.3s;
+    text-align: center;
+    font-family: var(--gcs-font-heading) !important;
+    font-weight: 700 !important;
+    font-size: 18px !important; /* Smaller */
+    line-height: 1.3;
+}
+
+.gcs-delivery-option:hover {
+    background: var(--gcs-gold);
+    border-color: var(--gcs-gold);
+}
+
+.gcs-delivery-option.active {
+    background: var(--gcs-gold);
+    border-color: var(--gcs-gold);
+}
+
+.gcs-option-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.gcs-option-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gcs-white);
+    margin-bottom: 5px;
+}
+
+.gcs-delivery-option.active .gcs-option-text {
+    color: var(--gcs-dark);
+}
+
+.gcs-option-price {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--gcs-white);
+}
+
+.gcs-delivery-option.active .gcs-option-price {
+    color: var(--gcs-dark);
+}
+
+/* Conditional Pickup */
+.gcs-conditional-section {
+    padding: 20px;
+    background: var(--gcs-teal);
+    border: 2px solid var(--gcs-gold);
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.gcs-pickup-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Form Fields */
+.gcs-field {
+    margin-bottom: 20px;
+}
+
+.gcs-field label {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--gcs-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.gcs-field input, .gcs-field select, .gcs-field textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--gcs-disabled);
+    border-radius: 8px;
+    background: var(--gcs-teal);
+    color: var(--gcs-white);
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.gcs-field input:focus,
+.gcs-field select:focus,
+.gcs-field textarea:focus {
+    outline: none;
+    border-color: var(--gcs-gold);
+}
+
+.gcs-field input::placeholder,
+.gcs-field textarea::placeholder {
+    color: var(--gcs-white);
+    opacity: 0.5;
+}
+
+/* Checkbox */
+.gcs-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gcs-white);
+}
+
+.gcs-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--gcs-gold);
+}
+
+/* Navigation */
+.gcs-nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.gcs-nav-buttons .gcs-btn {
+    flex: 1;
+}
+
+/* Details Section */
+.gcs-details-section {
+    padding: 0;
+}
+
+/* Checkout Summary */
+.gcs-checkout-summary {
+    padding: 20px;
+    background: var(--gcs-teal);
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.gcs-summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px; /* Smaller */
+    color: var(--gcs-white);
+}
+
+.gcs-summary-item.gcs-summary-total {
+    border-top: 2px solid var(--gcs-gold);
+    padding-top: 15px;
+    margin-top: 15px;
+    font-family: 'New York', serif;
+    font-size: 22px; /* Reduced */
+    font-weight: 700;
+    color: var(--gcs-gold);
+}
+
+/* Contact in Checkout */
+.gcs-checkout-contact {
+    padding: 20px;
+    background: var(--gcs-teal);
+    border: 2px solid var(--gcs-teal);
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.gcs-checkout-contact h3 {
+    margin-top: 0;
+}
+
+/* Payment Info */
+.gcs-payment-info {
+    padding: 20px;
+    background: var(--gcs-teal);
+    border: 2px solid var(--gcs-gold);
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.gcs-payment-info p {
+    margin: 6px 0;
+    font-family: 'Lato', sans-serif;
+    color: var(--gcs-white);
+    font-size: 13px;
+}
+
+.gcs-payment-info strong {
+    color: var(--gcs-gold);
+}
+
+.gcs-note {
+    font-size: 13px;
+    color: var(--gcs-white);
+    opacity: 0.85;
+}
+
+/* Success Screen */
+.gcs-success-screen {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.gcs-success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--gcs-gold);
+    color: var(--gcs-dark);
+    font-size: 40px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.gcs-success-screen h2 {
+    margin-bottom: 15px;
+}
+
+.gcs-success-screen p {
+    color: var(--gcs-white);
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.gcs-success-screen strong {
+    color: var(--gcs-gold);
+    font-family: 'New York', serif;
+    font-size: 18px;
+}
+
+/* Mobile Responsive - Edge to Edge & Compact */
+@media (max-width: 600px) {
+    .gcs-container {
+        width: 100%; /* Full Width */
+        margin: 10px auto; /* Reduced Margin */
+        padding: 30px 20px; /* Padding adjusted */
+        border-radius: 15px;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .gcs-container h2 {
+        font-size: 24px; /* Smaller text */
+    }
+    
+    .gcs-subtitle {
+        font-size: 13px; /* Smaller text */
+        margin-bottom: 25px;
+    }
+    
+    .gcs-steps {
+        padding: 0 10px;
+        margin-bottom: 30px;
+    }
+    
+    .gcs-steps::before {
+        left: 30px;
+        right: 30px;
+    }
+    
+    .gcs-step-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+    
+    .gcs-step-text {
+        font-size: 9px;
+    }
+    
+    .gcs-amounts {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+        gap: 10px;
+    }
+    
+    .gcs-amount-btn {
+        font-size: 18px !important;
+        padding: 18px 10px !important;
+    }
+    
+    .gcs-delivery-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .gcs-delivery-option {
+        padding: 25px 15px;
+        font-size: 16px !important;
+    }
+    
+    .gcs-pickup-fields {
+        grid-template-columns: 1fr; /* Stack vertically */
+    }
+    
+    .gcs-nav-buttons {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+    
+    .gcs-summary {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .gcs-summary-row.gcs-total {
+        font-size: 20px;
+    }
+    
+    .gcs-btn {
+        padding: 16px 0px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+    .gcs-container {
+        padding: 20px 15px;
+    }
+    
+    .gcs-container h2 {
+        font-size: 22px;
+    }
+    
+    .gcs-amounts {
+        gap: 8px;
+    }
+    
+    .gcs-amount-btn {
+        font-size: 16px !important;
+    }
+}
